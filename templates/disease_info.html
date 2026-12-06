@@ -1,0 +1,116 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Floraexa | Disease Information</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf7e9, #f8fbf6);
+            color: #23452d;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 { color: #245b38; }
+
+        .section {
+            background: #f3f8f1;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 10px;
+        }
+
+        .value {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #245b38;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .note {
+            color: #64736a;
+            font-size: 14px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>🌿 Floraexa</h1>
+        <h2>Plant Disease Information</h2>
+
+        <div class="section">
+            <h3>🌱 Plant Species</h3>
+            <p class="value">{{ plant_species }}</p>
+        </div>
+
+        <div class="section">
+            <h3>🔬 Scientific Name</h3>
+            <p class="value"><i>{{ scientific_name }}</i></p>
+        </div>
+
+        <div class="section">
+            <h3>🦠 Detected Disease</h3>
+            <p class="value">{{ disease_status }}</p>
+        </div>
+
+        <div class="section">
+            <h3>📖 About the Disease</h3>
+            <p>{{ about }}</p>
+        </div>
+
+        <div class="section">
+            <h3>🔍 Common Symptoms</h3>
+            <p>{{ symptoms }}</p>
+        </div>
+
+        <div class="section">
+            <h3>🛡️ Prevention Tips</h3>
+            <p>{{ prevention }}</p>
+        </div>
+
+        <div class="section">
+            <h3>⚠️ Important Note</h3>
+            <p class="note">
+                This is an AI-based model prediction, not a confirmed
+                plant disease diagnosis. Consult a plant expert before
+                choosing any treatment.
+            </p>
+        </div>
+
+        <a href="/" class="btn">← Back to Home</a>
+
+    </div>
+</div>
+
+</body>
+</html>

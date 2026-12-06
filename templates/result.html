@@ -1,0 +1,166 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Floraexa | Prediction Result</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 30px 16px;
+            font-family: "Segoe UI", Arial, sans-serif;
+            background: linear-gradient(135deg, #eaf7e9, #f8fbf6);
+            color: #23452d;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+        }
+
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 18px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+        }
+
+        h1, h2 {
+            color: #245b38;
+        }
+
+        .section {
+            background: #f3f8f1;
+            padding: 18px;
+            margin: 18px 0;
+            border-radius: 10px;
+        }
+
+        .value {
+            font-size: 19px;
+            font-weight: bold;
+        }
+
+        .confidence-track {
+            height: 12px;
+            background: #dce8dc;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .confidence-fill {
+            height: 100%;
+            background: #388e52;
+            border-radius: 10px;
+        }
+
+        .confidence-message {
+            background: #fff8e6;
+            padding: 16px;
+            border-radius: 10px;
+            margin-top: 15px;
+            color: #66501c;
+        }
+
+        .note {
+            font-size: 14px;
+            color: #64736a;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #245b38;
+            color: white;
+            padding: 12px 20px;
+            text-decoration: none;
+            border: none;
+            border-radius: 8px;
+            margin: 8px 5px 0 0;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: #607d68;
+        }
+
+        @media print {
+            .btn {
+                display: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+    <div class="card">
+
+        <h1>🌿 Floraexa</h1>
+        <h2>Plant Analysis Result</h2>
+
+        <div class="section">
+            <h3>🌱 Plant Species</h3>
+            <p class="value">{{ plant_species }}</p>
+        </div>
+
+        <div class="section">
+            <h3>🔬 Scientific Name</h3>
+            <p class="value"><i>{{ scientific_name }}</i></p>
+        </div>
+
+        <div class="section">
+            <h3>🦠 Disease Status</h3>
+            <p class="value">{{ disease_status }}</p>
+        </div>
+
+        <div class="section">
+            <h3>📊 Prediction Confidence</h3>
+
+            <p class="value">
+                {{ "%.2f"|format(confidence|float) }}%
+            </p>
+
+            <div class="confidence-track">
+                <div class="confidence-fill"
+                     style="width: {{ confidence|float }}%;">
+                </div>
+            </div>
+
+            <h3>{{ confidence_level }}</h3>
+
+            <div class="confidence-message">
+                {{ confidence_message }}
+            </div>
+        </div>
+
+        <p class="note">
+            Confidence represents the model's prediction score.
+            It does not guarantee diagnostic accuracy.
+        </p>
+
+        <a href="/disease-info?plant={{ plant_species|urlencode }}&amp;disease={{ disease_status|urlencode }}"
+           class="btn">
+            🌿 Disease Information
+        </a>
+
+        <a href="/" class="btn">
+            🔄 Analyze Another Leaf
+        </a>
+
+        <button class="btn btn-secondary" onclick="window.print()">
+            🖨️ Print Report
+        </button>
+
+    </div>
+</div>
+
+</body>
+</html>
